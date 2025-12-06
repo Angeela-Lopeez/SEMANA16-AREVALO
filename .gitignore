@@ -1,0 +1,51 @@
+
+# ────────────────────────────────
+#  GLOBAL
+# ────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env files
+.env
+.env.*
+
+
+# ────────────────────────────────
+#  BACKEND (Node.js)
+# ────────────────────────────────
+backend/node_modules/
+backend/.env
+backend/.env.*
+backend/package-lock.json
+backend/.cache/
+
+# OPTIONAL: database local
+backend/*.sqlite
+backend/*.db
+
+# ────────────────────────────────
+#  FRONTEND (Next.js)
+# ────────────────────────────────
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env
+frontend/.env.*
+frontend/package-lock.json
+frontend/.cache/
+
+# Next.js build files
+.next/
+out/
+
+# ────────────────────────────────
+#  EDITOR / OS
+# ────────────────────────────────
+.vscode/
+.idea/
+*.swp

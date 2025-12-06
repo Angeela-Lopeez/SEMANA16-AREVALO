@@ -89,5 +89,28 @@ const login = async (req, res) => {
 };
 
 
+// ME: devuelve la info del usuario a partir del token (authMiddleware coloca req.user)
+const me = async (req, res) => {
+  try {
+    if (!req.user) return res.status(401).json({ message: 'No autenticado' });
+    res.json(req.user);
+  } catch (err) {
+    console.error('Error en me:', err);
+    res.status(500).json({ message: 'Error interno' });
+  }
+};
+
+// LOGOUT: endpoint simple que responde OK (no modifica BD)
+const logout = async (req, res) => {
+  try {
+    // Si usas cookies, aquí se podrían limpiar. En este proyecto usamos token en cliente,
+    // así que solo devolvemos OK para que el frontend complete el flujo.
+    res.json({ message: 'Logout exitoso' });
+  } catch (err) {
+    console.error('Error en logout:', err);
+    res.status(500).json({ message: 'Error en logout' });
+  }
+};
+
 // EXPORTAR TODO
-module.exports = { register, login };
+module.exports = { register, login, me, logout };
